@@ -1,23 +1,24 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 
 function App() {
 
   const [text, setText] = useState(""); // React state to store the textbox input
   const [email, setEmail] = useState("") // React state to store the email input
   const [status, setStatus] = useState(false) // Checks if Emails are being sent
-  const [res, setRes] = useState(null) // Sends over response from backend
+  const [res, setRes] = useState<string | null>(null) // Sends over response from backend
 
   // Handle input changes
-  const handleInputChange = (event) => {
+  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     setText(event.target.value);
   };
 
-  const handleInputChangeEmail = (event) => {
+  const handleInputChangeEmail = (event: ChangeEvent<HTMLInputElement>) => {
     setEmail(event.target.value)
-  } 
+  }
 
   // Handle form submission
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setStatus(true);
 
@@ -63,7 +64,7 @@ function App() {
       </form>
     </div>
     <div>
-      
+
     </div>
     </>
   } else if (res === null){
@@ -82,7 +83,7 @@ function App() {
     <>
     {Content}
     </>
-    
+
   );
 }
 
