@@ -21,7 +21,7 @@ def AISum(link):
     messages = [
         {
             'role': 'system',
-            'content': "You are an article summarizer that gives clear and concise summaries on artciesl given to you via link, and you always start with The article talks about "
+            'content': "You are an article summarizer that gives clear and concise summaries on articles given to you via link, and you always start with The article talks about "
         }
     ]
     prompt = f'Can you give a synopsis of the article in this link? {linker}'
@@ -30,7 +30,7 @@ def AISum(link):
     chat_completion = client.chat.completions.create (
     temperature = 1.0,
     n = 1,
-    model = "mixtral-8x7b-32768",
+    model = "mixtral-8x7b-32768",  #Model has been Discontinued :(
     max_tokens= 10000,
     messages=messages
 )
